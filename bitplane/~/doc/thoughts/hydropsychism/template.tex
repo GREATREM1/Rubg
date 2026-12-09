@@ -1,0 +1,42 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage[utf8]{inputenc}   % Add this
+\usepackage[T1]{fontenc}      % And this
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{indentfirst}
+\usepackage{setspace}  % Improves readability with better line spacing
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+
+% Remove tightlist pandoc bs
+\usepackage{etoolbox}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% Formatting sections
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+
+% Title and Author Information
+\title{$title$}
+\author{$author$}
+\date{\today \hfill Version: \texttt{$version$}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+$abstract$
+\end{abstract}
+
+\noindent\rule{\textwidth}{0.4pt}  % Horizontal rule for separation
+
+\tableofcontents  % Generates a table of contents
+\noindent\rule{\textwidth}{0.4pt}  % Another horizontal rule
+
+\bigskip  % Adds vertical spacing
+
+$body$
+
+\end{document}

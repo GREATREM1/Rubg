@@ -1,0 +1,31 @@
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const pre = document.querySelector("pre");
+    if (!pre) return;
+
+    const maxBytes = 64 * 1024;
+    const bytesPerLine = 16;
+    const delay = 10;
+    let offset = 0;
+    let output = document.createTextNode("");
+
+    function addLine() {
+        if (offset >= maxBytes) {
+            pre.appendChild(document.createTextNode(":"));
+            return;
+        }
+
+        const hexOffset = offset.toString(16).padStart(8, "0");
+        const randomBytes = "04 ".repeat(bytesPerLine / 2).trimEnd();
+        output.appendData(`${hexOffset}  ${randomBytes}  ${randomBytes} |................|\n`);
+        offset += bytesPerLine;
+
+        setTimeout(addLine, delay);
+    }
+
+    pre.textContent = "";
+    pre.appendChild(output);
+
+    setTimeout(addLine, delay);
+});
+</script>
