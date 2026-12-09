@@ -1,7 +1,0 @@
-#!/bin/bash
-# Desc: Psiral startup script
-
-export GAMEDIR="INSTALL_DATADIR"
-
-cd $GAMEDIR
-exec ./Psiral "$@"
