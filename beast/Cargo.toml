@@ -1,4 +1,0 @@
-[workspace]
-resolver = "3"
-members = ["beast", "beast_highscore_server"]
-default-members = ["beast", "beast_highscore_server"]
